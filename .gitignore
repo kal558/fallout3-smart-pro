@@ -1,0 +1,22 @@
+# builds
+target/
+target-arm/
+/port/fallout3/fallout3
+/dist/
+
+# Never the game: nothing made from it belongs here
+cooked/
+/port/fallout3/data/
+saves/
+samples/
+*.esm
+*.esp
+*.bsa
+*.fos
+*.nvse
+*.snap
+*.dds
+*.log
+log*.txt
+__pycache__/
+*.pyc
