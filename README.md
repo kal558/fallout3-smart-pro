@@ -7,7 +7,7 @@ The source of the [Fallout 3 port](../../tree/main). It's the [New Vegas port](h
 ## What's different from the New Vegas port
 
 - The converter finds and reads *Fallout 3* and its five add-ons.
-- A new game starts at "Escape!", when Amata wakes you. The childhood chapters are skipped.
+- A new game starts at the beginning, your birth, and plays through the childhood chapters. `NVV_FO3_ESCAPE=1` in `settings.txt` skips them and starts at "Escape!".
 - Skills, perks and the level cap follow *Fallout 3*. Those changes to [NVForever](https://github.com/LootJunkieAzza/NVForever) are in `build/fallout3-rules.patch`.
 - A radio station that's switched off no longer broadcasts.
 

@@ -13232,7 +13232,7 @@ impl World {
                     if let (Some(g), true) = (rig.glow, rig.up()) {
                         let k = nvv_game::pipboy::TABS.iter().position(|t| t.0 == self.pipboy.tab).unwrap_or(0);
                         let (bx, by) = rig.layout.buttons[k];
-                        ui.image(g, bx - 30.0, by - 30.0, 60.0, 60.0, [0.0, 0.0, 1.0, 1.0], [1.0, 0.75, 0.4, 1.0]);
+                        ui.image(g, bx - 30.0, by - 30.0, 60.0, 60.0, [0.0, 0.0, 1.0, 1.0], nvv_render::ui::AMBER);
                         ui.draw(&mut self.renderer);
                     }
                 }
@@ -15445,8 +15445,18 @@ impl World {
         let rays_from = crate::now_us();
         let kept_sight = &self.sight_kept;
         self.detect_people[from_k..to].sort_by_key(|p| std::cmp::Reverse(kept_sight.get(&p.id).map_or(u32::MAX, |s| s.3)));
+        // No collision yet (a place still loading: the first frames of a new game): every
+        // ray would pass, and Officer Kendall's "There he is!" (CG04Security02Ambush) saw
+        // the player through the bedroom wall, its stage 12 keeping the wake-up's stage 3
+        // (Amata, and the controls) from coming. Unseen until the walls are in, and not
+        // kept, so the next round casts afresh.
+        let walls = self.collision.triangle_count() > 0;
         for k in from_k..to {
             let p = &mut self.detect_people[k];
+            if !walls {
+                p.clear = false;
+                continue;
+            }
             let from = Vec3::from(p.eyes);
             let kept = self.sight_kept.get(&p.id).copied();
             let still = kept.is_some_and(|(f, t, _, _)| f.distance(from) < 30.0 && t.distance(chest) < 30.0);

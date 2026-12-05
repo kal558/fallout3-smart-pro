@@ -54,12 +54,25 @@ pub fn hud_color() -> [f32; 4] {
     }
 }
 
+/// How bright a shade of [`AMBER`] `c` is (1 the amber itself), or none when it is not one.
+fn amber_shade(c: [f32; 4]) -> Option<f32> {
+    let k = c[0] / AMBER[0];
+    if c[0] < 0.01 || k > 1.0 + 0.002 {
+        return None;
+    }
+    let near = |v: f32, a: f32| (v - a * k).abs() <= 0.004 + 0.03 * k;
+    (near(c[1], AMBER[1]) && near(c[2], AMBER[2])).then_some(k)
+}
+
 /// A colour packed for the vertices, the amber turned to the HUD's colour.
 fn pack(color: [f32; 4], tint: Option<[f32; 3]>, opacity: f32) -> f32 {
     let mut c = color;
-    if (c[0] - AMBER[0]).abs() < 0.002 && (c[1] - AMBER[1]).abs() < 0.002 && (c[2] - AMBER[2]).abs() < 0.002 {
+    // The amber, or a darker or lighter shade of it (`amber(k)` in the menus, dimmed
+    // lines, the Pip-Boy's dark glass): the same shade of the HUD's colour. Only the exact
+    // amber was turned before, and Fallout 3's green menus kept orange parts.
+    if let Some(k) = amber_shade(c) {
         let h = tint.unwrap_or_else(|| { let h = hud_color(); [h[0], h[1], h[2]] });
-        c = [h[0], h[1], h[2], c[3]];
+        c = [h[0] * k, h[1] * k, h[2] * k, c[3]];
     }
     c[3] *= opacity;
     f32::from_bits(u32::from_le_bytes(c.map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8)))

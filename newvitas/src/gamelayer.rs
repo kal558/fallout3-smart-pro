@@ -205,12 +205,19 @@ impl GameLayer {
                         // Doc Mitchell wakes the player, then the name, the Vigor Tester,
                         // the tag skills and the traits (`crate::gamechargen`).
                         let ctx = fnv_game::game::RunCtx { self_ref: Some(fnv_sim::FormId::PLAYER_REF), action_ref: None, quest: None };
-                        if let Err(e) = g.run_source("player.moveto cg04playerstartmarker", ctx) {
-                            crate::warn!("Game layer: the opening's start marker: {e}");
-                        }
-                        // Fallout 3: the childhood chapters (CG00-CG03) are skipped, "Escape!" begins.
+                        // Fallout 3 begins at the birth, as the original: CG00 stage 0 moves
+                        // the player to the clinic and starts the chapter, which plays on
+                        // through the childhood (CG01-CG03) into "Escape!". NVV_FO3_ESCAPE=1
+                        // (the environment or settings.txt beside the program) skips the
+                        // childhood: "Escape!" begins, with the Pip-Boy and the BB gun.
+                        let birth = std::env::var_os("NVV_FO3_ESCAPE").is_none();
+                        let lines: &[&str] = if birth {
+                            &["setstage CG00 0"]
+                        } else {
+                            &["player.moveto cg04playerstartmarker", "player.additem pipboy 1", "player.additem CG02weapBBgun 1", "player.additem ammoBB 50", "setstage CG04 0"]
+                        };
                         let mut started = true;
-                        for line in ["player.additem pipboy 1", "player.additem CG02weapBBgun 1", "player.additem ammoBB 50", "setstage CG04 0"] {
+                        for line in lines.iter().copied() {
                             if let Err(e) = g.run_source(line, ctx) {
                                 crate::warn!("Game layer: {line}: {e}");
                                 started = false;
@@ -220,7 +227,7 @@ impl GameLayer {
                             g.tick();
                         }
                         let at = g.world.peek(fnv_sim::FormId::PLAYER_REF).map(|p| (p.cell, p.pos));
-                        crate::info!("Game layer: the opening (CG04 started: {started}); the player at {at:?}");
+                        crate::info!("Game layer: the opening ({} started: {started}); the player at {at:?}", if birth { "CG00" } else { "CG04" });
                         let line = format!(
                             "Game layer: NVForever's new game running (in {:.0} ms); {} quests, {} running",
                             (crate::now_us() - t) as f32 / 1000.0,

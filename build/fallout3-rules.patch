@@ -1,5 +1,5 @@
 diff --git a/crates/fnv-game/src/chargen.rs b/crates/fnv-game/src/chargen.rs
-index c76ef9b..a38217c 100644
+index c76ef9b..e72de70 100644
 --- a/crates/fnv-game/src/chargen.rs
 +++ b/crates/fnv-game/src/chargen.rs
 @@ -7,7 +7,7 @@
@@ -11,6 +11,15 @@ index c76ef9b..a38217c 100644
  use crate::cond::{Cmp, Condition, Operand};
  use crate::functions::actor;
  use crate::game::Game;
+@@ -35,7 +35,7 @@ pub const DEFAULT_MAX_TRAITS: usize = 2;
+ pub const WILD_WASTELAND_EDID: &str = "WildWasteland";
+ /// The name the name menu offers when the game has no `sDefaultPlayerName` [observed: the
+ /// masters' value, and "Courier" in the owner's screenshot of the menu].
+-pub const DEFAULT_NAME: &str = "Courier";
++pub const DEFAULT_NAME: &str = "Wanderer";
+ /// The longest name the name menu takes [hypothesis: the original's limit is not
+ /// captured; long enough for any name the box shows on one line].
+ pub const NAME_MAX_CHARS: usize = 24;
 @@ -255,7 +255,7 @@ impl TagSheet {
      /// opening) tagged [observed: layer5-captures.md §10.3, VCG01Test tags three skills
      /// before stage 90 opens the menu].
