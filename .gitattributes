@@ -4,3 +4,4 @@
 *.jpg binary
 *.rgb binary
 port/fallout3/*.txt text eol=lf
+*.patch text eol=lf
