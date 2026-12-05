@@ -488,7 +488,7 @@ impl Ui {
         let Some((f, tex)) = self.fonts.get(&font) else { return 0.0 };
         let words = |t: &str| t.chars().map(|c| Self::shape(self.cjk.as_ref(), f, *tex, c).0.advance()).sum::<f32>() * scale;
         if self.buttons.is_empty() {
-            return words(text);
+            return words(&pad_words(text));
         }
         let side = button_side(f.size, scale) * self.button_size;
         self.runs(text).iter().map(|r| match r {
@@ -516,6 +516,35 @@ impl Ui {
     fn wide(&self, tex: usize) -> f32 {
         self.button_wide.get(&tex).copied().unwrap_or(1.0)
     }
+}
+
+/// The hints' words as the handheld's pad names its buttons, Xbox style (A, B, X, Y, LT,
+/// RT), when they are drawn as words: the Vita's names (X) Talk, O) Back, [] , /\) were
+/// written on a pad whose buttons say otherwise. By [`BUTTON_HINTS`]' order; the pad's
+/// mapping is `port.rs` (A cross, B circle, X square, Y triangle, triggers L and R).
+/// NVV_PS_HINTS=1 keeps the Vita's names.
+const XBOX_HINTS: [&str; 16] = [
+    "LEFT/RIGHT)", "Y)", "UP/DOWN)", "RS)", "SELECT)", "D-PAD)", "START)", "TOUCH)", "LS)", "LT/RT)", "X)", "Y)", "A)", "B)", "LT)", "RT)",
+];
+
+fn pad_words(text: &str) -> std::borrow::Cow<'_, str> {
+    static PS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if *PS.get_or_init(|| std::env::var_os("NVV_PS_HINTS").is_some()) || !text.contains(')') {
+        return std::borrow::Cow::Borrowed(text);
+    }
+    let hints: Vec<(&'static str, usize)> = BUTTON_HINTS.iter().enumerate().map(|(i, (h, _))| (*h, i)).collect();
+    let parts = runs(&hints, text);
+    if !parts.iter().any(|r| matches!(r, Run::Button(_))) {
+        return std::borrow::Cow::Borrowed(text);
+    }
+    let mut out = String::with_capacity(text.len() + 4);
+    for r in parts {
+        match r {
+            Run::Words(w) => out.push_str(w),
+            Run::Button(i) => out.push_str(XBOX_HINTS[i]),
+        }
+    }
+    std::borrow::Cow::Owned(out)
 }
 
 /// `text` cut into words and the pad's buttons its hints name (`buttons`: by hint, the
@@ -567,6 +596,8 @@ impl Ui {
         if !self.buttons.is_empty() && self.buttons.iter().any(|(h, _)| text.contains(h)) {
             return self.text_with_buttons(font, x, y, scale, color, align, text);
         }
+        let pad = if self.buttons.is_empty() { pad_words(text) } else { std::borrow::Cow::Borrowed(text) };
+        let text: &str = &pad;
         let Some((f, tex)) = self.fonts.get(&font) else { return };
         let base = f.size * 0.8 * scale;
         let glyphs: Vec<(fnv_font::Glyph, Option<usize>)> = text.chars().map(|c| Self::shape(self.cjk.as_ref(), f, *tex, c)).collect();
@@ -721,6 +752,15 @@ mod button_tests {
 
     fn all() -> Vec<(&'static str, usize)> {
         BUTTON_HINTS.iter().enumerate().map(|(i, (h, _))| (*h, i)).collect()
+    }
+
+    #[test]
+    fn hints_read_as_the_xbox_pad() {
+        assert_eq!(pad_words("X) Talk"), "A) Talk");
+        assert_eq!(pad_words("D-PAD) Move  X) Add / take out  []) Random deck  TRIANGLE) Play Caravan  O) Back"), "D-PAD) Move  A) Add / take out  X) Random deck  Y) Play Caravan  B) Back");
+        assert_eq!(pad_words("L/R) Tabs   RSTICK) Turn (or drag)   SELECT) Body"), "LT/RT) Tabs   RS) Turn (or drag)   SELECT) Body");
+        assert_eq!(pad_words("Doctor Li"), "Doctor Li");
+        assert_eq!(pad_words("Huh? (X marks the spot)"), "Huh? (X marks the spot)");
     }
 
     #[test]
