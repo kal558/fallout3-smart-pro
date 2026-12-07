@@ -6,7 +6,7 @@ You need Fallout 3 from GOG or Steam. Convert it on a Windows PC with the steps 
 
 A new game starts at your birth, as on the PC. To skip the childhood and start at "Escape!", add the line `NVV_FO3_ESCAPE=1` to `ports/fallout3/settings.txt`.
 
-`ports/fallout3/settings.txt` can make the game draw fewer pixels on slower devices: `NVV_SCALE=0.75`.
+`ports/fallout3/settings.txt` sets the render size. `NVV_SCALE=auto` (the default) draws no more pixels than your screen shows: 960x544 on 720p screens, about 656x368 on 640x480 ones. `NVV_SCALE=0.75` draws fewer for more speed.
 
 ## Controls
 
