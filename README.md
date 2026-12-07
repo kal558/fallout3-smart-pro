@@ -11,10 +11,18 @@
 1. Download `fallout3.zip` from the [latest release](../../releases/latest). Put it in PortMaster's `autoinstall` folder and open PortMaster, or unpack it into `roms/ports`.
 2. On the PC, download `fallout3-converter.zip` from the [converter release](../../releases/tag/converter) and unpack it somewhere with about 25 GB free, outside the game's folder.
 3. Run **Convert my game.bat**. It finds the game and only reads it. It took about 30 minutes on a Ryzen 5 7500F.
-4. Copy the `gamedata` folder it makes into `ports/fallout3` on the card. It's about 9 GB.
+4. Copy the `gamedata` folder it makes into `ports/fallout3` on the card. It's about 9 GB. Copy `gamedata`, not `cooked`: `cooked` is a half-way step whose textures many handhelds can't draw.
 5. Start **Fallout 3** from Ports.
 
 The controls are in the [port's readme](ports/fallout3/README.md).
+
+## Textures look black or blurry, or "Old texture data" shows up
+
+Your `gamedata` has textures in the old DXT format, which Mali graphics chips can't read (most PortMaster handhelds have one). The game still runs, but it decodes them slowly and at lower quality. `ports/fallout3/log.txt` says how many. To fix it:
+
+1. Download the latest `fallout3-converter.zip` from the [converter release](../../releases/tag/converter) and unpack it.
+2. If you still have the `cooked` folder from your last conversion, put it next to **Convert my game.bat** and run `Convert my game.bat -SkipCook` from a command prompt in that folder. That only redoes the textures, which is much quicker than a full conversion. Otherwise run **Convert my game.bat** as normal.
+3. On the card, **delete** `ports/fallout3/gamedata`, then copy the new `gamedata` folder in. Copying over the old folder can leave old textures behind.
 
 ## Known gaps
 
