@@ -1515,21 +1515,21 @@ impl<'a> Cooker<'a> {
 /// 9mm pistol's first-person shot and a bullet hitting flesh [observed: Fallout - Sound.bsa;
 /// decision: one weapon until the player has an inventory].
 pub const PLAYER_SOUNDS: [(&str, &str); 56] = [
-    ("gun_fire_1", "sound\\fx\\wpn\\pistol_9mm\\fire_2d\\wpn_9mm_fire_2d_01.wav"),
-    ("gun_fire_2", "sound\\fx\\wpn\\pistol_9mm\\fire_2d\\wpn_9mm_fire_2d_02.wav"),
-    ("gun_fire_3", "sound\\fx\\wpn\\pistol_9mm\\fire_2d\\wpn_9mm_fire_2d_03.wav"),
-    ("gun_fire_4", "sound\\fx\\wpn\\pistol_9mm\\fire_2d\\wpn_9mm_fire_2d_04.wav"),
+    ("gun_fire_1", "sound\\fx\\wpn\\pistol_10mm\\fire\\wpn_pistol10mm_fire_2d.wav"),
+    ("gun_fire_2", "sound\\fx\\wpn\\pistol_10mm\\fire\\wpn_pistol10mm_fire_3d.wav"),
+    ("gun_fire_3", "sound\\fx\\wpn\\pistol_10mm\\fire\\wpn_pistol_fire v5.wav"),
+    ("gun_fire_4", "sound\\fx\\wpn\\pistol_10mm\\fire\\wpn_pistol10mm_fire_2d.wav"),
     ("impact_flesh_1", "sound\\fx\\fx\\bullet\\impact\\flesh\\fx_bullet_impact_flesh_06.wav"),
     ("impact_flesh_2", "sound\\fx\\fx\\bullet\\impact\\flesh\\fx_bullet_impact_flesh_07.wav"),
     ("impact_flesh_3", "sound\\fx\\fx\\bullet\\impact\\flesh\\fx_bullet_impact_flesh_08.wav"),
     // A thrown grenade striking the ground or a wall as it bounces [observed: Fallout -
     // Sound.bsa, sound\fx\phy\weapon\grenade].
-    ("grenade_bounce_1", "sound\\fx\\phy\\weapon\\grenade\\phy_grenade_impact_01.wav"),
-    ("grenade_bounce_2", "sound\\fx\\phy\\weapon\\grenade\\phy_grenade_impact_02.wav"),
-    ("grenade_bounce_3", "sound\\fx\\phy\\weapon\\grenade\\phy_grenade_impact_03.wav"),
-    ("grenade_bounce_4", "sound\\fx\\phy\\weapon\\grenade\\phy_grenade_impact_04.wav"),
-    ("grenade_bounce_5", "sound\\fx\\phy\\weapon\\grenade\\phy_grenade_impact_05.wav"),
-    ("grenade_bounce_6", "sound\\fx\\phy\\weapon\\grenade\\phy_grenade_impact_06.wav"),
+    ("grenade_bounce_1", "sound\\fx\\phy\\grenade\\phy_grenade_impact_01.wav"),
+    ("grenade_bounce_2", "sound\\fx\\phy\\grenade\\phy_grenade_impact_02.wav"),
+    ("grenade_bounce_3", "sound\\fx\\phy\\grenade\\phy_grenade_impact_03.wav"),
+    ("grenade_bounce_4", "sound\\fx\\phy\\grenade\\phy_grenade_impact_04.wav"),
+    ("grenade_bounce_5", "sound\\fx\\phy\\grenade\\phy_grenade_impact_05.wav"),
+    ("grenade_bounce_6", "sound\\fx\\phy\\grenade\\phy_grenade_impact_03.wav"),
     // The lock's sounds [observed: Fallout - Sound.bsa, sound\fx\ui\lockpicking\<kind>].
     ("lockpick_break_1", "sound\\fx\\ui\\lockpicking\\pickbreak\\ui_lockpicking_pickbreak_01.wav"),
     ("lockpick_break_2", "sound\\fx\\ui\\lockpicking\\pickbreak\\ui_lockpicking_pickbreak_02.wav"),
@@ -1564,7 +1564,7 @@ pub const PLAYER_SOUNDS: [(&str, &str); 56] = [
     ("vats_part_1", "sound\\fx\\ui\\vats\\ui_vats_selecttargetpart.wav"),
     ("vats_target_1", "sound\\fx\\ui\\vats\\ui_vats_selecttarget.wav"),
     ("vats_move_1", "sound\\fx\\ui\\vats\\ui_vats_move.wav"),
-    ("vats_cancel_1", "sound\\fx\\ui\\vats\\ui_vats_cancel.wav"),
+    ("vats_cancel_1", "sound\\fx\\ui\\menu\\ui_menu_cancel.wav"),
     ("vats_exit_1", "sound\\fx\\ui\\vats\\ui_vats_exit.wav"),
     ("vats_camera_in_1", "sound\\fx\\ui\\vats\\ui_vats_camera_in.wav"),
     ("vats_camera_out_1", "sound\\fx\\ui\\vats\\ui_vats_camera_out.wav"),
